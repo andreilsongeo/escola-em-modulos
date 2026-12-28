@@ -118,7 +118,19 @@
   .passos li{margin:5px 0}
   .apoio{text-align:center}
   .apoio p{color:var(--texto-suave);max-width:680px;margin:0 auto 12px}
-  .apoio .em-breve{color:var(--oliva);font-weight:700}
+  .pix{margin:22px auto 0;max-width:420px;background:var(--cartao);border:1px solid var(--borda);border-radius:16px;padding:22px 20px}
+  .pix img{width:220px;height:220px;max-width:100%;background:#fff;border-radius:12px;padding:8px}
+  .pix .chave{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;word-break:break-all;color:var(--texto);margin:14px 0 4px}
+  .pix .rotulo{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-suave)}
+  .pix-botoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .pix-botoes button{
+    font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:10px;
+    padding:10px 16px;color:var(--fundo);background:var(--verde);
+  }
+  .pix-botoes button.secundario{background:transparent;color:var(--lima);border:1.5px solid var(--verde)}
+  .pix-botoes button:hover,.pix-botoes button:focus{background:var(--verde-claro);color:var(--fundo)}
+  .pix-botoes button:focus-visible{outline:3px solid var(--lima);outline-offset:2px}
+  .pix .retorno{min-height:1.4em;margin:10px 0 0;color:var(--lima);font-weight:700;font-size:.92rem}
 
   .quem{
     max-width:680px;margin:44px auto 0;text-align:center;
@@ -307,8 +319,38 @@
   <section class="secao apoio" id="apoie" aria-label="Apoie o projeto">
     <h2>Apoie o projeto</h2>
     <p>O Escola em Módulos é uma iniciativa individual, criada e mantida por um professor da escola pública. Não há empresa por trás, nem patrocínio, nem anunciantes — e os módulos são gratuitos, sem cobrança de quem usa. O que mantém o projeto em pé é o tempo de quem constrói e o apoio voluntário de quem se beneficia dele. Se alguma ferramenta daqui economizou horas da sua rotina, considere apoiar via Pix, com qualquer valor. Quem quiser, doa; quem não puder, usa do mesmo jeito.</p>
-    <p class="em-breve">A chave Pix de apoio está sendo preparada e entra aqui em breve.</p>
-    <!-- CHAVE_PIX_AQUI: inserir chave, botão de copiar e QR code quando a chave específica for aberta. -->
+    <div class="pix">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAtwAAALcAQAAAAD80lrEAAAEt0lEQVR42u2dUY7bQAxDhV7A97+lb+A2G3tEUrMF+hGgwD4jWGRj533kg9BwJE5dn7vOAg4cOHDgwIEDBw4cOHDgwIED/7HwWtfx+vD19+vun+t99/Wk/qvfPa738wZ5PfCrPngBBw78f4a3PvSbt4wct6Qs6ei7jxzlX30MbQEOHG151x51y8hGKN4Vy6pbjpYgrX8UgrYAB462pLY8yyJd6ejSLOuTR23QFuDAgf9dW1pVDtcNrW3Oft3Poy3AgQP/3m9Zn691kK6S6jFyo1bBbwEOHPhGW9alhcq/vgSCtgAHjrbEFTZLuLv6RV067Ta4+c2BA2dN1HaKWSj6iRQ2+m82yRxoC3DgwGX35ylU1rayuihtqrie3LvPzxe1nkFbgANHW6wjzvtYuptFlUR2kbq5Rdpj0BbgwNGWLFTKO/9X6XL4AMLZtcrSGS9p+M2BA8dv6Za5blwRKybHi6TI6Ua7M2ohfnPgwNEW7/Zfdm4UM5etkkxk5mQl2gIcOGsimRvK0uUZJlK/pecCqnK8EW0BDhx47SzcdWuph+3+lKlNbBKd7BMBBw7ctOVdgaht23tA4re0wmz764p5IuDAgZf5JL4O0tnDDIDyLekYMmKfCDhw4OU9/738qZpNL7kUyh3nnFhEW4ADR1vUTunEuTJ71tr7Y25aK5mTWUXgwIGbtrRzGyOKsmHUD5TbLHKLugU4cLQlY1u8QU5N3Srfko5Cxb0atAU4cLQlsrUz8WmaLafXLaeF0eG3AAcOfOu3aJ///dCxS8ct0xldPeG3AAeOtvQuz7p86tAMlkp3N9Nd6MsFDhy4a4sl4kbOvwZ0S6eupUIdPjGNtgAHjraIJZtZ3JfNMFrR4hAyFoADBz61JeP6rU2lF0qZlzvcGLQFOHDgoS0xpbhtym0xEQtXRxqX1KAtwIGjLRFQqV5KZCnUmEzcLJqYVQQOHPicgx5vcvx5punKZjS9c8CBA5/akoHb3nNbMVh05mhAVyxoC3DgaMvMnRPLZUT3V25Sq8JIvy7aAhw42uLBCJUq4R10lsAgp4fMWWm0BThwtKV8aKhvzbPmx5lEZrMwTwQcOPDwW6IRtyxwO3JxbTV02IQjfgtw4MBrOwddpbkK7aWMuDkraVRq8FuAA0dbducqWk+LDAKo7OgrtqrRFuDA0ZasW44rTk7s5ZLmJ0zjJZxetAU4cLTlyuNW5wiA9c7FWLS36bJPBBw48Kpxfpl3s9gyR6aKNkndutOEtgAHjrbMvpQrMy1rN0ZkRk2R3wIcOPBv65a2VrxNNzQncyzlc19n8ZsDB47fUj4KVDM+tzRRwVvmNsKCtgAHjraMWaE4szWs3RrDiTE3jbYAB462XONSibi1ZfT8xxc3h9SjLcCBoy2Xp8adIzPh3OXljgBMMhaAAwee2hJnD8XZ0H6U/C1B4sxY3YK2AAcOfGRxh4WSkQvrK56uYHm5xZoIOHDge21JPTnSkIn4ylnJoC3AgaMtqS1lh8vfn5dnyo0gbjucEW0BDhxtGX6Ltdqe2U0XZ4vYPjVZ3MCBAw9tEaskXRQ5OmQOFtU2NgptAQ4cbfncdQIHDhw4cODAgQMHDhw4cODAgf9A+G8OcvohlkDgrwAAAABJRU5ErkJggg==" alt="QR code Pix para apoiar o Escola em Módulos" width="220" height="220">
+      <p class="rotulo">Chave Pix aleatória</p>
+      <p class="chave" id="pix-chave">619d6833-b70e-4793-bc25-75ea9e2904e2</p>
+      <div class="pix-botoes">
+        <button type="button" id="copiar-chave">Copiar chave Pix</button>
+        <button type="button" class="secundario" id="copiar-codigo">Copiar código Pix</button>
+      </div>
+      <p class="retorno" id="pix-retorno" role="status" aria-live="polite"></p>
+    </div>
+    <script>
+    (function(){
+      var chave="619d6833-b70e-4793-bc25-75ea9e2904e2";
+      var codigo="00020126790014br.gov.bcb.pix0136619d6833-b70e-4793-bc25-75ea9e2904e20217Escola em Modulos5204000053039865802BR5925ANDREILSON FERNANDES DE C6007MOSSORO62070503***63041648";
+      var retorno=document.getElementById("pix-retorno");
+      function copiar(texto,rotulo){
+        function ok(){retorno.textContent=rotulo+" copiado.";}
+        function falhou(){retorno.textContent="Não consegui copiar automaticamente — selecione a chave acima e copie manualmente.";}
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(texto).then(ok,falhou);
+        }else{
+          var ta=document.createElement("textarea");
+          ta.value=texto;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";
+          document.body.appendChild(ta);ta.select();
+          try{document.execCommand("copy")?ok():falhou();}catch(e){falhou();}
+          document.body.removeChild(ta);
+        }
+      }
+      document.getElementById("copiar-chave").addEventListener("click",function(){copiar(chave,"Chave Pix");});
+      document.getElementById("copiar-codigo").addEventListener("click",function(){copiar(codigo,"Código Pix");});
+    })();
+    </script>
   </section>
 
   <section class="quem" aria-label="Quem faz">
