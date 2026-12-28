@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escola em Módulos — ferramentas para a escola pública</title>
+<meta name="description" content="Mapa de módulos para rotinas escolares: banco de questões, preparação para o IFRN, estratégia para o SISU e módulos internos da escola sobre uma base comum.">
+<style>
+  :root{
+    --verde:#379f7a;
+    --verde-claro:#78ae62;
+    --oliva:#bbb749;
+    --lima:#e0fbac;
+    --fundo:#1f1c0d;
+    --fundo-2:#2a2614;
+    --cartao:#2e2a17;
+    --borda:#4a4526;
+    --texto:#f2f5e4;
+    --texto-suave:#c9cfb0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 520px at 50% -120px, rgba(55,159,122,.28), transparent 65%),
+      radial-gradient(800px 420px at 90% 30%, rgba(187,183,73,.12), transparent 60%),
+      var(--fundo);
+    color:var(--texto);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55;
+  }
+  a{color:var(--lima)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  header{padding:56px 0 10px;text-align:center}
+  .rosa{width:104px;height:104px;margin:0 auto 14px;display:block}
+  h1{
+    margin:0;font-size:clamp(2rem,6vw,3.2rem);letter-spacing:.01em;line-height:1.1;
+  }
+  h1 .em{color:var(--verde-claro)}
+  .subtitulo{
+    max-width:640px;margin:14px auto 0;color:var(--texto-suave);
+    font-size:clamp(1rem,2.6vw,1.15rem);
+  }
+
+  .mapa{padding:34px 0 8px}
+  .base{
+    max-width:560px;margin:0 auto;text-align:center;
+    background:linear-gradient(160deg, rgba(55,159,122,.32), rgba(55,159,122,.14));
+    border:1.5px solid var(--verde);
+    border-radius:20px;padding:26px 24px 22px;
+    box-shadow:0 14px 40px rgba(0,0,0,.35);
+  }
+  .base .selo{
+    display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--fundo);background:var(--lima);
+    border-radius:999px;padding:3px 12px;margin-bottom:10px;
+  }
+  .base h2{margin:0 0 6px;font-size:1.55rem}
+  .base p{margin:0;color:var(--texto-suave)}
+
+  .rotas{
+    display:flex;justify-content:center;gap:0;margin:0 auto;max-width:760px;
+  }
+  .rotas svg{width:100%;height:56px;display:block}
+
+  .grade{
+    display:grid;gap:16px;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    padding:6px 0 10px;
+  }
+  .cartao{
+    background:var(--cartao);border:1px solid var(--borda);border-radius:16px;
+    padding:20px 20px 16px;display:flex;flex-direction:column;gap:8px;
+  }
+  .cartao h3{margin:0;font-size:1.18rem}
+  .cartao p{margin:0;color:var(--texto-suave);flex:1}
+  .estado{
+    align-self:flex-start;font-size:.74rem;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;border-radius:999px;padding:3px 11px;
+  }
+  .estado.ar{color:var(--fundo);background:var(--verde-claro)}
+  .estado.instalar{color:var(--fundo);background:var(--oliva)}
+  .estado.escola{color:var(--texto-suave);border:1px solid var(--borda);background:transparent}
+  .cartao a.abrir{
+    display:inline-block;margin-top:4px;font-weight:700;text-decoration:none;
+    color:var(--fundo);background:var(--verde);border-radius:10px;
+    padding:9px 16px;align-self:flex-start;
+  }
+  .cartao a.abrir:hover,.cartao a.abrir:focus{background:var(--verde-claro)}
+  .cartao a.abrir:focus-visible{outline:3px solid var(--lima);outline-offset:2px}
+
+  .quem{
+    max-width:680px;margin:44px auto 0;text-align:center;
+    border-top:1px solid var(--borda);padding-top:30px;
+  }
+  .quem h2{margin:0 0 8px;font-size:1.35rem}
+  .quem p{margin:0;color:var(--texto-suave)}
+
+  footer{
+    text-align:center;color:var(--texto-suave);font-size:.88rem;
+    padding:40px 20px 34px;
+  }
+  footer .mini-rosa{width:26px;height:26px;vertical-align:-7px;margin-right:6px}
+
+  @media (max-width:560px){
+    header{padding-top:38px}
+    .grade{grid-template-columns:1fr}
+    .rotas{display:none}
+    .base{margin-bottom:16px}
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <!-- Rosa dos ventos -->
+  <svg class="rosa" viewBox="0 0 120 120" role="img" aria-label="Rosa dos ventos verde">
+    <circle cx="60" cy="60" r="54" fill="none" stroke="#379f7a" stroke-width="2"/>
+    <circle cx="60" cy="60" r="44" fill="none" stroke="#4a4526" stroke-width="1"/>
+    <!-- pontos cardeais -->
+    <polygon points="60,4 67,60 60,52 53,60" fill="#e0fbac"/>
+    <polygon points="60,116 67,60 60,68 53,60" fill="#379f7a"/>
+    <polygon points="116,60 60,67 68,60 60,53" fill="#78ae62"/>
+    <polygon points="4,60 60,67 52,60 60,53" fill="#379f7a"/>
+    <!-- pontos colaterais -->
+    <polygon points="96,24 64,56 60,48" fill="#bbb749"/>
+    <polygon points="24,96 56,64 60,72" fill="#bbb749"/>
+    <polygon points="96,96 64,64 72,60" fill="#78ae62"/>
+    <polygon points="24,24 56,56 48,60" fill="#78ae62"/>
+    <circle cx="60" cy="60" r="6" fill="#1f1c0d" stroke="#e0fbac" stroke-width="2"/>
+    <text x="60" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#1f1c0d"></text>
+  </svg>
+  <h1>Escola <span class="em">em Módulos</span></h1>
+  <p class="subtitulo">Um mapa de ferramentas para as rotinas da escola pública — cada módulo resolve um gesto do dia a dia, todos conversando com a mesma base.</p>
+</header>
+
+<main class="wrap mapa" aria-label="Mapa dos módulos">
+
+  <section class="base" aria-label="Base Comum Escolar">
+    <span class="selo">Centro do mapa</span>
+    <h2>Base Comum Escolar</h2>
+    <p>A base que alimenta os módulos: turmas, estudantes e professores cadastrados uma vez só, para nenhum módulo pedir a mesma digitação de novo.</p>
+  </section>
+
+  <div class="rotas" aria-hidden="true">
+    <svg viewBox="0 0 760 56" preserveAspectRatio="none">
+      <path d="M380 0 V18 M90 56 V34 Q90 18 110 18 H650 Q670 18 670 34 V56 M380 18 V56" fill="none" stroke="#379f7a" stroke-width="2" stroke-dasharray="5 6"/>
+      <circle cx="90" cy="52" r="4" fill="#78ae62"/>
+      <circle cx="380" cy="52" r="4" fill="#78ae62"/>
+      <circle cx="670" cy="52" r="4" fill="#78ae62"/>
+    </svg>
+  </div>
+
+  <section class="grade" aria-label="Módulos">
+
+    <article class="cartao">
+      <span class="estado ar">No ar</span>
+      <h3>Humanas em Questões</h3>
+      <p>Banco de 855 questões do ENEM de Ciências Humanas para o professor filtrar, selecionar e montar listas e provas.</p>
+      <a class="abrir" href="https://andreilsongeo.github.io/humanas-em-questoes/">Abrir o banco</a>
+    </article>
+
+    <article class="cartao">
+      <span class="estado ar">No ar</span>
+      <h3>Trilha do IF</h3>
+      <p>Preparação aberta para o Exame de Seleção do IFRN: metas por curso e campus, treino com questões reais e redação.</p>
+      <a class="abrir" href="https://andreilsongeo.github.io/trilha-do-if/">Abrir a trilha</a>
+    </article>
+
+    <article class="cartao">
+      <span class="estado instalar">Instalar na sua escola</span>
+      <h3>Estratégia SISU</h3>
+      <p>O estudante da 3ª série constrói a própria estratégia de entrada na universidade pelo ENEM/SISU, com acompanhamento da escola.</p>
+      <a class="abrir" href="https://github.com/andreilsongeo/estrategia-sisu">Ver como instalar</a>
+    </article>
+
+    <article class="cartao">
+      <span class="estado escola">Módulo da escola · instalação pela Base Comum</span>
+      <h3>EduPonto</h3>
+      <p>Aulas dadas, livro de ponto e relatórios da rotina docente.</p>
+    </article>
+
+    <article class="cartao">
+      <span class="estado escola">Módulo da escola · instalação pela Base Comum</span>
+      <h3>AlocaSim</h3>
+      <p>Alocação de estudantes em salas de prova, gabaritos nomeados e folha de redação.</p>
+    </article>
+
+    <article class="cartao">
+      <span class="estado escola">Módulo da escola · instalação pela Base Comum</span>
+      <h3>CDD — Conselho de Classe</h3>
+      <p>Avaliação qualitativa da turma e dos estudantes a partir do conselho de classe.</p>
+    </article>
+
+    <article class="cartao">
+      <span class="estado escola">Módulo da escola · instalação pela Base Comum</span>
+      <h3>Edutime</h3>
+      <p>Gerador de horário escolar a partir das turmas, professores e cargas da base.</p>
+    </article>
+
+    <article class="cartao">
+      <span class="estado escola">Módulo da escola · instalação pela Base Comum</span>
+      <h3>Eletiva WEB</h3>
+      <p>Inscrição dos estudantes nas eletivas, com prioridades e comprovante.</p>
+    </article>
+
+    <article class="cartao">
+      <span class="estado escola">Módulo da escola · instalação pela Base Comum</span>
+      <h3>Visto!</h3>
+      <p>Caderneta de avaliação contínua: atividades e componentes organizados ao longo do bimestre.</p>
+    </article>
+
+  </section>
+
+  <section class="quem" aria-label="Quem faz">
+    <h2>Quem faz</h2>
+    <p>Elaborado por professores, para professores e escolas públicas. Cada escola copia, instala na própria conta e é dona dos seus dados — nenhum dado de estudante sai da escola.</p>
+  </section>
+
+</main>
+
+<footer>
+  <svg class="mini-rosa" viewBox="0 0 120 120" aria-hidden="true">
+    <polygon points="60,4 67,60 60,52 53,60" fill="#e0fbac"/>
+    <polygon points="60,116 67,60 60,68 53,60" fill="#379f7a"/>
+    <polygon points="116,60 60,67 68,60 60,53" fill="#78ae62"/>
+    <polygon points="4,60 60,67 52,60 60,53" fill="#379f7a"/>
+    <circle cx="60" cy="60" r="7" fill="#1f1c0d" stroke="#e0fbac" stroke-width="3"/>
+  </svg>
+  Escola em Módulos — menos digitação, mais cliques.
+</footer>
+
+</body>
+</html>
